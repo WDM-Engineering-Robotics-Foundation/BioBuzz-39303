@@ -20,7 +20,7 @@ public class LeftParkAuto extends LinearOpMode {
         ListAuto.driveLeft(0.75, 52);
         // 24 is a PLACEHOLDER - please find the correct value for your robot
         ListAuto.driveBackwards(0.75, 85);
-        ListAuto.rotateBot(1, 750);
+        ListAuto.rotateBot(1,  180);
         ListAuto.shoot(5_000);
         ListAuto.driveLeft(0.75, 55);
     }

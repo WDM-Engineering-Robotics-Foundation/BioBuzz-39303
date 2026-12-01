@@ -2,11 +2,16 @@ package org.firstinspires.ftc.teamcode;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 
+import androidx.core.math.MathUtils;
+
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.hardware.ImuOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -27,6 +32,8 @@ public class FunctionListAuto {
     private CRServo rightIntakeServo = null;
     private CRServo windmillServo = null;
 
+    private IMU imu;
+
     private Telemetry telemetry;
 
 
@@ -45,6 +52,16 @@ public class FunctionListAuto {
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
 
+
+        imu = hardwareMap.get(IMU.class, "imu");
+        imu.resetYaw();
+        IMU.Parameters parameters = new IMU.Parameters(
+                new RevHubOrientationOnRobot(
+                        RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
+                        RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD
+                )
+        );
+        imu.initialize(parameters);
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
          * because the axles point in opposite directions. Pushing the left stick forward
@@ -188,12 +205,19 @@ public class FunctionListAuto {
             throw new RuntimeException(e);
         }
     }
-    public void rotateBot(double speed, long millis){
+    public void rotateBot(double speed, double degrees){
+        final double TOLERANCE_DEGREES = 10;
         leftFrontDrive.setPower(speed);
         leftBackDrive.setPower(speed);
         rightFrontDrive.setPower(-speed);
         rightBackDrive.setPower(-speed);
-        waitMillis(millis);
+        double currentDegrees = imu.getRobotYawPitchRollAngles().getYaw();
+
+        while ((currentDegrees >= degrees + TOLERANCE_DEGREES) || (currentDegrees <= degrees - TOLERANCE_DEGREES)) {
+            currentDegrees = imu.getRobotYawPitchRollAngles().getYaw();
+        }
+
+        //waitMillis(millis);
         stopMotors();
     }
 }
