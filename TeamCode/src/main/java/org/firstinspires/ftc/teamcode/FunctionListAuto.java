@@ -211,7 +211,7 @@ public class FunctionListAuto {
     public void rotateBot(double speed, double degrees){
         final double TOLERANCE_DEGREES = 4;
         double currentDegrees = imu.getRobotYawPitchRollAngles().getYaw();
-        if (currentDegrees > degrees) {
+        if (currentDegrees < degrees) {
             speed = -speed;
         }
         leftFrontDrive.setPower(speed);
