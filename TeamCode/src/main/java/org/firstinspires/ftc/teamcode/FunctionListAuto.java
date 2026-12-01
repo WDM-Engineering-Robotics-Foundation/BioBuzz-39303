@@ -206,7 +206,7 @@ public class FunctionListAuto {
         }
     }
     public void rotateBot(double speed, double degrees){
-        final double TOLERANCE_DEGREES = 10;
+        final double TOLERANCE_DEGREES = 4;
         leftFrontDrive.setPower(speed);
         leftBackDrive.setPower(speed);
         rightFrontDrive.setPower(-speed);
