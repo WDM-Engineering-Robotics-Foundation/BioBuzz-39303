@@ -183,10 +183,13 @@ public class FunctionListAuto {
         launcher.setVelocity(0);
     }
     public void UseIntake(long millis){
-
         intake.setPower(1);
+        leftIntakeServo.setPower(1);
+        rightIntakeServo.setPower(1);
         waitMillis(millis);
         intake.setPower(0);
+        leftIntakeServo.setPower(0);
+        rightIntakeServo.setPower(0);
     }
 
 
