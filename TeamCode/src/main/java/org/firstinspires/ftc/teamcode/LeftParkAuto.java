@@ -15,18 +15,18 @@ public class LeftParkAuto extends LinearOpMode {
         ListAuto.shoot(5_000);
         ListAuto.driveBackwards(0.75, 10);
         ListAuto.driveRight(0.75, 50);
-        //ListAuto.rotateBot(-.25,  0);
-        ListAuto.driveForward(0.33, 20);
+        ListAuto.driveForward(0.33, 25);
         ListAuto.UseIntake(3000);
         ListAuto.driveBackwards(0.75,10);
-        ListAuto.rotateBot(.25,  0);
+        ListAuto.rotateBot(0.25,  0);
         ListAuto.driveLeft(0.75, 52);
-        ListAuto.rotateBot(.25, 0);
+        ListAuto.rotateBot(0.25, 0);
         // 24 is a PLACEHOLDER - please find the correct value for your robot
-        ListAuto.driveBackwards(0.75, 120);
-        ListAuto.driveForward(.5, 10);
-        ListAuto.rotateBot(.25,  180);
+        ListAuto.driveBackwards(0.75, 95);
+        ListAuto.rotateBot(0.25,  180);
+        ListAuto.driveForward(0.5, 10);
         ListAuto.shoot(5_000);
-        ListAuto.driveLeft(0.75, 55);
+        ListAuto.driveBackwards(0.5, 20);
+        ListAuto.driveLeft(0.75, 50);
     }
 }
