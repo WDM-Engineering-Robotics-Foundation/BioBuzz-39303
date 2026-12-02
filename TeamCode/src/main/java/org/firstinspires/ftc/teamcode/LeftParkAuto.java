@@ -26,7 +26,7 @@ public class LeftParkAuto extends LinearOpMode {
         ListAuto.rotateBot(0.25,  180);
         ListAuto.driveForward(0.5, 10);
         ListAuto.shoot(5_000);
-        ListAuto.driveBackwards(0.5, 20);
+        ListAuto.driveBackwards(0.5, 25);
         ListAuto.driveLeft(0.75, 50);
     }
 }
