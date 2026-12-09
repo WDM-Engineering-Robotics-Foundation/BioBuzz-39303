@@ -1,17 +1,16 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.qualcomm.hardware.HardwareManualControlOpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
-import org.firstinspires.ftc.vision.apriltag.AprilTagPoseRaw;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
+import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 
 import java.util.List;
 
-public class Vision {
+public class CamWorks {
 
     /**
      * Used to get vision data from camera
@@ -28,12 +27,12 @@ public class Vision {
      */
     private List<AprilTagDetection> detections;
 
-    private AprilTagDetection[] detectionMap;
+    private AprilTagSingleDetection[] detectionMap;
 
     /**
      * Constructor - has to run before using anything in the file, sort of an "init" for our file
      */
-    public Vision(HardwareMap hardwareMap) {
+    public CamWorks(HardwareMap hardwareMap) {
         // build our processor, you can configure it by adding .doX() inbetween the Builder() and .build()
         processor = new AprilTagProcessor.Builder().build();
 
@@ -50,11 +49,14 @@ public class Vision {
         // get all the apriltags seen by the camera, and put them in our list
         detections = processor.getDetections();
         // reset all the slots on our detectionMap
-        detectionMap = new AprilTagDetection[5];
+        detectionMap = new AprilTagSingleDetection[5];
         // go through every item in the list and perform an "action" on it
         for (AprilTagDetection detection : detections) {
-            // set the slot at id - 20 to this detection variable
-            detectionMap[detection.id-20] = detection;
+            if (detection instanceof AprilTagSingleDetection) {
+                AprilTagSingleDetection singleDetection = (AprilTagSingleDetection) detection;
+                // set the slot at id - 20 to this detection variable
+                detectionMap[singleDetection.id-20] = singleDetection;
+            }
         }
     }
 
@@ -65,7 +67,7 @@ public class Vision {
         return detectionMap[id-20] != null;
     }
 
-    public AprilTagDetection getTag(int id) {
+    public AprilTagSingleDetection getTag(int id) {
         return detectionMap[id-20];
 
     }
