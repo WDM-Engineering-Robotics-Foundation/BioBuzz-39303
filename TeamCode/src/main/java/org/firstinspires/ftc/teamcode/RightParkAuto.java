@@ -25,6 +25,6 @@ public class RightParkAuto extends LinearOpMode {
         ListAuto.rotateBot(0.10, 0); // keep correct degrees
         ListAuto.driveLeft(0.25,51);
         ListAuto.rotateBot(0.10, 0); // keep correct degrees
-        ListAuto.driveForward(0.50, 7); 
+        ListAuto.driveForward(0.50, 7);
     }
 }
