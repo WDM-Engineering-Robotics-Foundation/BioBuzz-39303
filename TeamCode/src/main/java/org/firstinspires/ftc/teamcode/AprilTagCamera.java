@@ -1,9 +1,15 @@
 package org.firstinspires.ftc.teamcode;
+//paste after here
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Position;
+import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
+import org.firstinspires.ftc.vision.apriltag.AprilTagPoseFtc;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 
@@ -41,11 +47,34 @@ import java.util.List;
  * </p>
  */
 public class AprilTagCamera {
-
+    //TODO
+    // - Find camera position and angle relative to robot center - finished!!
+    // - Find acceptable angle for "tipped" -- in progress
     private static final int LOWEST_TAG_ID = 30;
     private static final int HIGHEST_TAG_ID = 45;
 
+    private static final Position CAMERA_LOCATION_ROBOT_RELATIVE = new Position(
+            DistanceUnit.INCH,
+            0.0, // to the right from the center of the robot
+            -6.0, // straight outward from the center of the robot
+            14.0, // up from the center of the robot
+            0L
+    );
 
+    private static final YawPitchRollAngles CAMERA_ROTATION_ROBOT_RELATIVE = new YawPitchRollAngles(
+            AngleUnit.DEGREES,
+            180.0, // yaw - left/right rotation
+            50.0, // pitch - up/down rotation
+            0.0, // roll - barrel roll rotation
+            0L
+    );
+
+    public static final int[] PARK_SIDE_RED_IDS = {30,31,32,33};
+    public static final int[] FLOWER_SIDE_RED_IDS = {34,35,36,37};
+    public static final int[] FLOWER_SIDE_BLUE_IDS = {42,43,44,45};
+    public static final int[] PARK_SIDE_BLUE_IDS = {38,39,40,41};
+
+    public static final double TIPPED_THRESHOLD_ANGLE = 0.0;
 
     /**
      * Used to get vision data from camera
@@ -87,7 +116,12 @@ public class AprilTagCamera {
      */
     public AprilTagCamera(HardwareMap hardwareMap) {
         // build our processor, you can configure it by adding .doX() inbetween the Builder() and .build()
-        processor = new AprilTagProcessor.Builder().build();
+        processor = new AprilTagProcessor.Builder()
+                .setCameraPose(
+                        CAMERA_LOCATION_ROBOT_RELATIVE,
+                        CAMERA_ROTATION_ROBOT_RELATIVE
+                )
+                .build();
 
         // build our processor
         visionPortal = new VisionPortal.Builder()
@@ -123,10 +157,27 @@ public class AprilTagCamera {
     }
 
     public boolean seesAnyOf(int... ids) {
+
         for (int id : ids) {
             if (seesTag(id)) return true;
         }
         return false;
+    }
+
+    public boolean isSideUp(int[] tags) {
+        double sum = 0;
+        double count = 0;
+        for (int tag : tags) {
+            if (seesTag(tag)) {
+                count++;
+                AprilTagSingleDetection tagInfo = getTag(tag);
+                AprilTagPoseFtc tagPose = tagInfo.ftcPose;
+                sum += tagPose.pitch;
+            }
+            // otherwise do nothing
+        }
+        // average
+        return (sum/count) >= TIPPED_THRESHOLD_ANGLE;
     }
 
     public AprilTagSingleDetection getTag(int id) {
