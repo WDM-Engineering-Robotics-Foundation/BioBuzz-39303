@@ -1,5 +1,4 @@
 package org.firstinspires.ftc.teamcode;
-
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
@@ -8,9 +7,45 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 
+
 import java.util.List;
 
-public class CamWorks {
+/**
+ *
+ * <p>
+ *      <b>Example usage:</b>
+ *      <pre>{@code
+ *          //-- in init --//
+ *          AprilTagCamera camera = new AprilTagCamera(hardwareMap);
+ *
+ *          //-- in main loop --//
+ *
+ *          // updates the information about the camera.
+ *          // This NEEDS to be called for new data to appear
+ *          camera.update();
+ *
+ *          if (camera.seesTag(33)) { // check if the tag is visible before getting info about it
+ *              // get info about the tag
+ *              // !!! If the tag is not visible this will return null !!!
+ *              AprilTagSingleDetection tagInfo = camera.getTag(33);
+ *              // get the 3d position of the tag relative to the camera lens
+ *              // !!! If tag info is null this will throw a NullPointerException !!!
+ *              AprilTagPoseFtc pose = tagInfo.ftcPose;
+ *          }
+ *      }</pre>
+ *  </p>
+ * <p>
+ *     Note:
+ *     This class is only designed to easily access single-target tag information.
+ *     For multi-tag results, or other additions, the user will need to implement that themselves.
+ * </p>
+ */
+public class AprilTagCamera {
+
+    private static final int LOWEST_TAG_ID = 30;
+    private static final int HIGHEST_TAG_ID = 45;
+
+
 
     /**
      * Used to get vision data from camera
@@ -22,17 +57,35 @@ public class CamWorks {
      */
     private VisionPortal visionPortal;
 
+
     /**
      * List of all of the current detections
      */
     private List<AprilTagDetection> detections;
 
+    /**
+     *
+     *  <p>This is an array definition</p>
+     *  <p>arrays store lists of values</p>
+     *  <p>get/set a value -> detectionMap[0] (0 = first element)</p>
+     * <p><strong>examples:</strong></p>
+     * <pre>{@code
+     *
+     *     // sets the THIRD value
+     *     detectionMap[2] = ...;
+     *     // prints the FOURTH value to the driver station
+     *     telemetry.addData("array element", detectionMap[3]);
+     * }</pre>
+     *
+     *
+     *
+     */
     private AprilTagSingleDetection[] detectionMap;
 
     /**
      * Constructor - has to run before using anything in the file, sort of an "init" for our file
      */
-    public CamWorks(HardwareMap hardwareMap) {
+    public AprilTagCamera(HardwareMap hardwareMap) {
         // build our processor, you can configure it by adding .doX() inbetween the Builder() and .build()
         processor = new AprilTagProcessor.Builder().build();
 
@@ -49,13 +102,15 @@ public class CamWorks {
         // get all the apriltags seen by the camera, and put them in our list
         detections = processor.getDetections();
         // reset all the slots on our detectionMap
-        detectionMap = new AprilTagSingleDetection[5];
+        detectionMap = new AprilTagSingleDetection[(HIGHEST_TAG_ID - LOWEST_TAG_ID) + 1];
         // go through every item in the list and perform an "action" on it
         for (AprilTagDetection detection : detections) {
+            // check if the detection is of a single tag
             if (detection instanceof AprilTagSingleDetection) {
+                // treat the detection like a single tag detection
                 AprilTagSingleDetection singleDetection = (AprilTagSingleDetection) detection;
                 // set the slot at id - 20 to this detection variable
-                detectionMap[singleDetection.id-20] = singleDetection;
+                detectionMap[singleDetection.id - LOWEST_TAG_ID] = singleDetection;
             }
         }
     }
@@ -64,11 +119,18 @@ public class CamWorks {
      * Check if the tag is visible
      */
     public boolean seesTag(int id) {
-        return detectionMap[id-20] != null;
+        return detectionMap[id-LOWEST_TAG_ID] != null;
+    }
+
+    public boolean seesAnyOf(int... ids) {
+        for (int id : ids) {
+            if (seesTag(id)) return true;
+        }
+        return false;
     }
 
     public AprilTagSingleDetection getTag(int id) {
-        return detectionMap[id-20];
+        return detectionMap[id-LOWEST_TAG_ID];
 
     }
 
