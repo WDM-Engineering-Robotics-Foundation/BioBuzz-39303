@@ -32,13 +32,13 @@ public class FunctionListAuto {
     private CRServo rightIntakeServo = null;
     private CRServo windmillServo = null;
 
-    private IMU imu;
+    public IMU imu;
 
     private Telemetry telemetry;
 
 
-    public final int LAUNCHER_TARGET_VELOCITY = 1200; //2678 RPM
-    public final int LAUNCHER_MIN_VELOCITY = 1000; //2571 RPM
+    public final int LAUNCHER_TARGET_VELOCITY = 1250; //2678 RPM
+    public final int LAUNCHER_MIN_VELOCITY = 1050; //2571 RPM
 
     // Constructor - runs to "initialize" the file
     public FunctionListAuto(HardwareMap hardwareMap, Telemetry telemetry) {
@@ -55,7 +55,7 @@ public class FunctionListAuto {
 
         imu = hardwareMap.get(IMU.class, "imu");
         imu.resetYaw();
-        Utils.configureIMU(imu, ,0,0);// find pitch
+        Utils.configureIMU(imu,127,0,0);// find pitch
 //        IMU.Parameters parameters = new IMU.Parameters(
 //                new RevHubOrientationOnRobot(
 //                        RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
@@ -223,6 +223,7 @@ public class FunctionListAuto {
 
         while ((currentDegrees >= degrees + TOLERANCE_DEGREES) || (currentDegrees <= degrees - TOLERANCE_DEGREES)) {
             currentDegrees = imu.getRobotYawPitchRollAngles().getYaw();
+            
         }
 
         //waitMillis(millis);

@@ -47,9 +47,6 @@ import java.util.List;
  * </p>
  */
 public class AprilTagCamera {
-    //TODO
-    // - Find camera position and angle relative to robot center - finished!!
-    // - Find acceptable angle for "tipped" -- in progress
     private static final int LOWEST_TAG_ID = 30;
     private static final int HIGHEST_TAG_ID = 45;
 

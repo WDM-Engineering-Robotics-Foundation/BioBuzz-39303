@@ -35,9 +35,9 @@ public class Utils {
                                 AxesReference.INTRINSIC,
                                 AxesOrder.XYZ,
                                 AngleUnit.DEGREES,
-                                (float) pitch, //pitch // it is 260
+                                (float) pitch, //pitch // 127
                                 (float) roll, //roll
-                                (float) yaw, //yaw abc
+                                (float) yaw, //yaw
                                 0L
                         )
                 )
