@@ -37,8 +37,8 @@ public class FunctionListAuto {
     private Telemetry telemetry;
 
 
-    public final int LAUNCHER_TARGET_VELOCITY = 1250; //2678 RPM
-    public final int LAUNCHER_MIN_VELOCITY = 1050; //2571 RPM
+    public final int LAUNCHER_TARGET_VELOCITY = 1335; //2678 RPM
+    public final int LAUNCHER_MIN_VELOCITY = 1135; //2571 RPM
 
     // Constructor - runs to "initialize" the file
     public FunctionListAuto(HardwareMap hardwareMap, Telemetry telemetry) {
@@ -55,7 +55,7 @@ public class FunctionListAuto {
 
         imu = hardwareMap.get(IMU.class, "imu");
         imu.resetYaw();
-        Utils.configureIMU(imu,127,0,0);// find pitch
+        Utils.configureIMU(imu,38.15,0,0);// find pitch
 //        IMU.Parameters parameters = new IMU.Parameters(
 //                new RevHubOrientationOnRobot(
 //                        RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
@@ -210,7 +210,7 @@ public class FunctionListAuto {
         }
     }
     public void rotateBot(double speed, double degrees){
-        final double TOLERANCE_DEGREES = 4;
+        final double TOLERANCE_DEGREES = 3.25;
         double currentDegrees = imu.getRobotYawPitchRollAngles().getYaw();
         if (currentDegrees < degrees) {
             speed = -speed;
@@ -223,10 +223,9 @@ public class FunctionListAuto {
 
         while ((currentDegrees >= degrees + TOLERANCE_DEGREES) || (currentDegrees <= degrees - TOLERANCE_DEGREES)) {
             currentDegrees = imu.getRobotYawPitchRollAngles().getYaw();
-            
+            telemetry.addData("degrees moved", currentDegrees);
+            telemetry.update();
         }
-
-        //waitMillis(millis);
         stopMotors();
     }
 }

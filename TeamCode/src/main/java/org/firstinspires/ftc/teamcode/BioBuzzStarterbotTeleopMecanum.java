@@ -73,8 +73,8 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
      * in the launch() function to only run the windmill servo when the motor is spinning fast
      * enough to make a successful throw.
      */
-    public final int LAUNCHER_TARGET_VELOCITY = 1300; //2678 RPM // 1200
-    public final int LAUNCHER_MIN_VELOCITY = 1100; //2571 RPM // 1000
+    public final int LAUNCHER_TARGET_VELOCITY = 1335; //2678 RPM // 1200
+    public final int LAUNCHER_MIN_VELOCITY = 1135; //2571 RPM // 1000
 
     /*
      * These four variables store the power we need to apply to the motors. In other cases, we may

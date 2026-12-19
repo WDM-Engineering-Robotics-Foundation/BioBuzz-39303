@@ -21,19 +21,16 @@ AdvLeftParkAuto extends LinearOpMode {
         ListAuto.driveRight(0.75, 50);
         ListAuto.driveForward(0.33, 25);
         ListAuto.UseIntake(3000);
-        ListAuto.driveBackwards(0.33,2);  // test alpha
-        ListAuto.driveForward(0.33, 3);   // test alpha
         ListAuto.driveBackwards(0.75,10);
-        ListAuto.rotateBot(0.25,  0);
-        ListAuto.driveLeft(0.40, 52);
-        ListAuto.rotateBot(0.25, 0);
-        ListAuto.driveBackwards(0.75, 60);
-        ListAuto.rotateBot(0.25, 0);      //to correct midway | may delete | test beta
-        ListAuto.driveBackwards(.75, 60);
-        ListAuto.rotateBot(0.25,  180);
+        ListAuto.rotateBot(0.5,  0);
+        ListAuto.driveLeft(0.75, 52);
+        ListAuto.rotateBot(0.5, 0);
+        ListAuto.driveBackwards(0.75, 110);
+        ListAuto.rotateBot(0.55,  180);
         ListAuto.driveForward(0.5, 10);
         ListAuto.shoot(5_000);
-        ListAuto.driveBackwards(1, 25);
+        ListAuto.driveBackwards(0.5, 25);
         ListAuto.driveLeft(0.75, 54);
+        ListAuto.driveRight(0.25, 5);
     }
 }

@@ -14,6 +14,6 @@ public class LeftParkAuto extends LinearOpMode {
         waitForStart();
         ListAuto.shoot(5_000);
         ListAuto.driveBackwards(0.75, 85);
-        ListAuto.driveRight(0.75, 36);
+        ListAuto.driveRight(0.75, 44);
     }
 }

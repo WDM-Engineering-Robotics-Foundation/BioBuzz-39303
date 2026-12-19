@@ -14,17 +14,15 @@ public class RightParkAuto extends LinearOpMode {
         waitForStart();
 
 
-        // NO CHANGE IT WORKS ERIC.
 
         Utils.waitMillis(10_000); // waits 10 sec
-        // 10_000 is 10k millis and the under score is to tell the seconds
 
         ListAuto.shoot(5_000);
         // 24 is a PLACEHOLDER - please find the correct value for your robot
         ListAuto.driveBackwards(0.50,25);
         ListAuto.rotateBot(0.10, 0); // keep correct degrees
-        ListAuto.driveLeft(0.25,51);
-        ListAuto.rotateBot(0.10, 0); // keep correct degrees
-        ListAuto.driveForward(0.50, 7);
+        ListAuto.driveLeft(0.75,48);
+        ListAuto.rotateBot(0.10, 0);// keep correct degrees
+        ListAuto.driveForward(0.25, 5); //please add 2 inches and test
     }
 }
