@@ -15,7 +15,7 @@ public class RightParkAuto extends LinearOpMode {
 
 
 
-        Utils.waitMillis(10_000); // waits 10 sec
+        Utils.waitMillis(12_000); // waits 10 sec
 
         ListAuto.shoot(5_000);
         // 24 is a PLACEHOLDER - please find the correct value for your robot

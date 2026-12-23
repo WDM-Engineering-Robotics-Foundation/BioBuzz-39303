@@ -13,7 +13,8 @@ public class LeftParkAuto extends LinearOpMode {
         // EVERY TIME ListAuto.rotateBot(.5,  0); is put in it is to correct it to 0 degrees.
         waitForStart();
         ListAuto.shoot(5_000);
-        ListAuto.driveBackwards(0.75, 85);
-        ListAuto.driveRight(0.75, 44);
+        ListAuto.driveBackwards(0.75, 88);
+        //ListAuto.rotateBot(0.5,0);
+        ListAuto.driveRight(0.75, 41);
     }
 }
