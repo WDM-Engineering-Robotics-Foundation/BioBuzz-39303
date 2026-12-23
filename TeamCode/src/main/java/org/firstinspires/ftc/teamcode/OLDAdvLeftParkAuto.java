@@ -3,12 +3,10 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import java.util.List;
-
 @Autonomous(name = "AdvLeftParkAuto")
 public class
 
-AdvLeftParkAuto extends LinearOpMode {
+OLDAdvLeftParkAuto extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         // initialize out auto actions and put them in a var
