@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 @Autonomous(name = "AdvLeftParkAuto")
 public class
 
-OLDAdvLeftParkAuto extends LinearOpMode {
+AdvLeftParkAuto extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         // initialize out auto actions and put them in a var
